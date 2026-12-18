@@ -1,0 +1,460 @@
+<!doctype html><html lang="ru"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Видеомонтаж за 24 часа</title>
+<meta name="claude:search" content="Одностраничный сайт-портфолио видеомонтажёра. Оффер: монтаж роликов и Reels за 24 часа, три бесплатные правки, 30+ роликов, 2 года опыта. Есть направления работы (рилсы, YouTube, моушн-дизайн, AI-видео), примеры работ, порядок работы, цены от 700 рублей за тестовый ролик и 1000 рублей за рилс, ответы на вопросы и кнопка связи в Telegram. Светлая и тёмная тема, оформление в духе таймлайна видеоредактора.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: left-aligned editorial page. The hero is built around a video-editor timeline with the playhead at 24 hours; the amber accent is used only for the playhead, primary buttons and timecodes. */
+:root {
+  --bg: #F3F4F2;
+  --surface: #FFFFFF;
+  --ink: #101418;
+  --muted: #5B636D;
+  --line: #D9DCD8;
+  --accent: #FF9F1C;
+  --on-accent: #101418;
+  --clip1: #D5D9E2;
+  --clip2: #C7DAD3;
+  --clip3: #E3D6C6;
+  --wave: #A9B0BA;
+  --font-display: "Unbounded", "Arial Black", system-ui, sans-serif;
+  --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1114; --surface: #161A1F; --ink: #ECEEF0; --muted: #98A1AC; --line: #272D34;
+    --clip1: #2A3240; --clip2: #223A33; --clip3: #44382B; --wave: #4A535F;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1114; --surface: #161A1F; --ink: #ECEEF0; --muted: #98A1AC; --line: #272D34;
+  --clip1: #2A3240; --clip2: #223A33; --clip3: #44382B; --wave: #4A535F;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  padding-block: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1080px; margin: 0 auto; }
+section { padding-block: 56px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.1; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+.label { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+/* header */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 20px; }
+.brand { font-family: var(--font-display); font-weight: 700; font-size: 15px; text-decoration: none; letter-spacing: 0.02em; }
+.nav { display: flex; align-items: center; gap: 20px; font-size: 14px; font-weight: 500; }
+.nav a { text-decoration: none; color: var(--muted); }
+.nav a:hover { color: var(--ink); }
+.nav .hide-s { display: none; }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 999px; font-weight: 700; font-size: 15px; text-decoration: none; border: 2px solid transparent; }
+.btn-primary { background: var(--accent); color: var(--on-accent); }
+.btn-primary:hover { filter: brightness(1.06); }
+.btn-ghost { border-color: var(--line); color: var(--ink); }
+.btn-ghost:hover { border-color: var(--ink); }
+.btn-sm { min-height: 40px; padding: 0 18px; font-size: 14px; }
+
+/* hero */
+.hero { padding-top: 32px; padding-bottom: 48px; }
+.hero h1 { font-size: clamp(2rem, 7.2vw, 4rem); margin-top: 16px; max-width: 14em; }
+.hero .lead { margin-top: 20px; max-width: 34em; font-size: 1.125rem; color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+
+.tl { margin-top: 44px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 14px 16px; overflow: hidden; }
+.tl-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.tc { font-family: var(--font-mono); font-size: 14px; color: var(--ink); }
+.tc b { background: var(--accent); color: var(--on-accent); padding: 2px 8px; border-radius: 6px; font-weight: 500; }
+.rows { position: relative; display: grid; gap: 8px; }
+.row { display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: center; gap: 10px; }
+.row > span { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+.lane { position: relative; height: 34px; border-radius: 6px; background: color-mix(in srgb, var(--line) 45%, transparent); overflow: hidden; }
+.lane i { position: absolute; top: 3px; bottom: 3px; left: var(--l); width: var(--w); border-radius: 4px; background: var(--c, var(--clip1)); font-style: normal; font-size: 11px; font-weight: 700; display: flex; align-items: center; padding-inline: 8px; white-space: nowrap; overflow: hidden; color: var(--ink); }
+.lane.wave { background-image: repeating-linear-gradient(90deg, var(--wave) 0 2px, transparent 2px 6px); background-size: 100% 100%; -webkit-mask-image: linear-gradient(0deg, #000, #000); }
+.lane.wave { height: 34px; background-color: transparent; mask-image: repeating-linear-gradient(0deg, #000 0 34px); }
+.lane.wave::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 3px, var(--surface) 3px 4px), linear-gradient(0deg, var(--surface) 0 18%, transparent 18% 82%, var(--surface) 82%); opacity: 0.55; }
+.playhead { position: absolute; top: -6px; bottom: -6px; left: calc(34px + 10px + (100% - 44px) * 0.72); width: 2px; background: var(--accent); }
+.playhead::before { content: ""; position: absolute; top: 0; left: -5px; width: 12px; height: 10px; background: var(--accent); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+
+/* promo */
+.promo { margin: 40px 0 0; max-width: 360px; }
+.promo video { display: block; width: 100%; max-width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 18px; background: var(--ink); border: 1px solid var(--line); }
+.promo figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); }
+
+.promos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 40px; max-width: 640px; align-items: start; }
+.promos .promo { margin: 0; max-width: none; min-width: 0; }
+.promo-b video { object-fit: contain; background: #fff; }
+
+/* stats */
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-block: 1px solid var(--line); }
+.stat { padding: 24px 0; }
+.stat:nth-child(odd) { padding-right: 16px; }
+.stat:nth-child(even) { padding-left: 16px; border-left: 1px solid var(--line); }
+.stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+.stat b { display: block; font-family: var(--font-display); font-size: clamp(1.7rem, 6vw, 2.6rem); line-height: 1; font-variant-numeric: tabular-nums; }
+.stat span { display: block; margin-top: 8px; color: var(--muted); font-size: 14px; }
+
+/* works */
+.head { display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; }
+.head h2 { font-size: clamp(1.6rem, 5vw, 2.4rem); }
+.head p { color: var(--muted); max-width: 36em; }
+.reels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.reel { position: relative; aspect-ratio: 9 / 16; max-width: 100%; border-radius: 14px; overflow: hidden; background: var(--g, var(--clip1)); border: 1px solid var(--line); display: flex; flex-direction: column; justify-content: space-between; padding: 12px; }
+.reel:nth-child(1) { --g: linear-gradient(160deg, var(--clip1), var(--clip2)); }
+.reel:nth-child(2) { --g: linear-gradient(160deg, var(--clip3), var(--clip1)); }
+.reel:nth-child(3) { --g: linear-gradient(160deg, var(--clip2), var(--clip3)); }
+.reel:nth-child(4) { --g: linear-gradient(160deg, var(--clip1), var(--clip3)); }
+.reel:nth-child(5) { --g: linear-gradient(160deg, var(--clip2), var(--clip1)); }
+.reel:nth-child(6) { --g: linear-gradient(160deg, var(--clip3), var(--clip2)); }
+.reel .tag { align-self: flex-start; font-family: var(--font-mono); font-size: 11px; background: var(--surface); padding: 3px 8px; border-radius: 6px; }
+.reel .play { align-self: center; width: 52px; height: 52px; border-radius: 50%; background: var(--surface); display: grid; place-items: center; }
+.reel .play::before { content: ""; margin-left: 4px; border-left: 14px solid var(--ink); border-top: 9px solid transparent; border-bottom: 9px solid transparent; }
+.reel .sub { align-self: center; text-align: center; font-weight: 800; font-size: 13px; line-height: 1.2; background: var(--surface); padding: 6px 10px; border-radius: 6px; max-width: 100%; }
+.reel .time { position: absolute; right: 12px; top: 12px; font-family: var(--font-mono); font-size: 11px; color: var(--ink); }
+.note { margin-top: 16px; font-size: 14px; color: var(--muted); }
+
+/* clips */
+.clips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.clip { margin: 0; min-width: 0; }
+.clip video { display: block; width: 100%; max-width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 14px; background: var(--ink); border: 1px solid var(--line); }
+.clip figcaption { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; font-size: 12px; color: var(--muted); }
+.clip .t { font-family: var(--font-mono); }
+@media (min-width: 960px) { .clips { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } }
+
+.wide-pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 24px; align-items: start; }
+.wide-pair video { aspect-ratio: 16 / 9; }
+.wide-note { grid-column: 1 / -1; font-size: 14px; color: var(--muted); }
+@media (min-width: 640px) { .wide-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
+.clip-wide { grid-column: 1 / -1; }
+.clip-wide video { aspect-ratio: 16 / 9; }
+@media (min-width: 960px) { .clip-wide { max-width: 720px; } }
+
+/* process */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
+.steps li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 8px 16px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.steps .n { font-family: var(--font-mono); font-size: 14px; color: var(--muted); padding-top: 3px; }
+.steps h3 { font-size: 1.05rem; font-family: var(--font-body); font-weight: 800; letter-spacing: 0; }
+.steps p { color: var(--muted); margin-top: 4px; }
+.steps li.hl .n { color: var(--ink); }
+.steps li.hl h3 span { background: var(--accent); color: var(--on-accent); padding: 0 6px; border-radius: 4px; }
+
+/* directions */
+.dirs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; border-bottom: 1px solid var(--line); }
+.dir { border-top: 1px solid var(--line); padding: 20px 0; min-width: 0; }
+.dir h3 { font-family: var(--font-body); font-weight: 800; font-size: 1.05rem; letter-spacing: 0; }
+.dir p { margin-top: 6px; color: var(--muted); font-size: 14px; }
+@media (min-width: 640px) { .dirs { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; } }
+
+/* pricing */
+.price-list { border-top: 1px solid var(--line); }
+.price-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.price-row h3 { font-family: var(--font-body); font-weight: 800; font-size: 1.05rem; letter-spacing: 0; grid-column: 1; grid-row: 1; }
+.price-row p { grid-column: 1; grid-row: 2; color: var(--muted); font-size: 14px; }
+.price-row .per { grid-column: 2; grid-row: 1; text-align: right; font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.price-row .per small { font-family: var(--font-body); font-weight: 500; font-size: 12px; color: var(--muted); }
+.price-row .tot { grid-column: 2; grid-row: 2; text-align: right; font-family: var(--font-mono); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.price-row .tot em { font-style: normal; background: var(--accent); color: var(--on-accent); padding: 1px 6px; border-radius: 4px; margin-left: 6px; }
+.price-row.test h3 span { background: var(--accent); color: var(--on-accent); padding: 0 6px; border-radius: 4px; }
+.other-price { margin-top: 28px; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.5rem, 5.6vw, 2.6rem); line-height: 1.15; text-wrap: balance; }
+.other-price span { background: var(--accent); color: var(--on-accent); padding: 0 8px; border-radius: 6px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.incl { margin-top: 20px; font-size: 14px; color: var(--muted); max-width: 40em; }
+.incl b { color: var(--ink); }
+.price-cta { margin-top: 24px; }
+@media (min-width: 640px) {
+  .price-row { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); gap: 4px 24px; align-items: center; }
+  .price-row h3 { grid-column: 1; grid-row: 1; }
+  .price-row p { grid-column: 1; grid-row: 2; }
+  .price-row .per { grid-column: 2; grid-row: 1 / span 2; text-align: left; }
+  .price-row .tot { grid-column: 3; grid-row: 1 / span 2; text-align: left; }
+}
+
+.copy { margin-left: 8px; font: inherit; font-size: 12px; padding: 3px 10px; border-radius: 999px; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; opacity: .85; }
+.copy:hover { opacity: 1; }
+
+/* faq */
+.faq details { border-top: 1px solid var(--line); }
+.faq details:last-child { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; font-weight: 700; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-family: var(--font-mono); font-size: 20px; color: var(--muted); flex: none; }
+.faq details[open] summary::after { content: "–"; }
+.faq details p { padding-bottom: 20px; color: var(--muted); max-width: 40em; }
+
+/* cta */
+.cta { background: var(--ink); color: var(--bg); border-radius: 20px; padding: 36px 24px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+.cta h2 { font-size: clamp(1.6rem, 5.5vw, 2.5rem); max-width: 14em; }
+.cta p { opacity: 0.8; max-width: 32em; }
+.cta .handle { font-family: var(--font-mono); font-size: 15px; opacity: 1; }
+.cta .btn { margin-top: 8px; }
+
+footer { padding-block: 32px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); margin-top: 56px; }
+
+@media (min-width: 640px) {
+  .reels { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .stat, .stat:nth-child(odd), .stat:nth-child(even) { padding: 28px 20px; border-left: 1px solid var(--line); border-top: 0; }
+  .stat:first-child { padding-left: 0; border-left: 0; }
+  .nav .hide-s { display: inline; }
+  .cta { padding: 56px 48px; }
+  .steps li { grid-template-columns: 64px minmax(0, 1fr); }
+  .steps li > div { max-width: 38em; }
+}
+@media (min-width: 960px) {
+  .reels { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+  .reel .sub { font-size: 12px; }
+  section { padding-block: 80px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+
+<div class="wrap">
+  <header class="top" id="top">
+    <a class="brand" href="#top">ВИДЕОМОНТАЖ</a>
+    <nav class="nav" aria-label="Разделы">
+      <a class="hide-s" href="#works">Работы</a>
+      <a class="hide-s" href="#process">Как работаю</a>
+      <a class="hide-s" href="#pricing">Цены</a>
+      <a class="hide-s" href="#faq">Вопросы</a>
+      <a class="btn btn-primary btn-sm" href="https://t.me/slohaa" target="_blank" rel="noopener">Написать</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="label">Видеомонтаж · 2 года опыта</p>
+      <h1>Монтаж, который досматривают до конца</h1>
+      <p class="lead">Цепляющий хук, динамичный ритм, субтитры и звук. Работаю с рилсами, YouTube, моушн-дизайном и AI-видео. Ролик готов за 24 часа, три правки уже включены. Выбирайте монтажёра, который сдаёт в срок и доводит ролик до результата.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://t.me/slohaa" target="_blank" rel="noopener">Обсудить проект</a>
+        <a class="btn btn-ghost" href="#works">Смотреть работы</a>
+      </div>
+
+      <div class="promos">
+      <figure class="promo">
+        <video id="promo-video" src="v/promo.mp4" poster="v/promo.jpg" autoplay muted loop playsinline controls preload="auto" aria-label="Рекламная анимация: видеомонтаж за 24 часа, писать в Telegram @slohaa"></video>
+        <figcaption>Реклама: включите звук.</figcaption>
+      </figure>
+      <figure class="promo promo-b">
+        <video src="v/ba.mp4" poster="v/ba.jpg" autoplay muted loop playsinline controls preload="auto" aria-label="Моушн-дизайн: было и стало"></video>
+        <figcaption>Моушн-дизайн: до и после.</figcaption>
+      </figure>
+      </div>
+      <script>
+        (function () {
+          var v = document.getElementById('promo-video');
+          if (v && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
+        })();
+      </script>
+
+      <div class="tl" aria-hidden="true">
+        <div class="tl-head"><span class="label">Таймлайн</span><span class="tc">срок <b>24:00:00</b></span></div>
+        <div class="rows">
+          <div class="row"><span>V1</span><div class="lane">
+            <i style="--l:2%;--w:20%;--c:var(--clip1)">Хук</i>
+            <i style="--l:24%;--w:26%;--c:var(--clip2)">Основа</i>
+            <i style="--l:52%;--w:18%;--c:var(--clip3)">Ритм</i>
+            <i style="--l:72%;--w:26%;--c:var(--clip1)">Финал</i>
+          </div></div>
+          <div class="row"><span>SUB</span><div class="lane">
+            <i style="--l:4%;--w:12%;--c:var(--accent)">Текст</i>
+            <i style="--l:20%;--w:10%;--c:var(--accent)">Текст</i>
+            <i style="--l:34%;--w:14%;--c:var(--accent)">Текст</i>
+            <i style="--l:54%;--w:12%;--c:var(--accent)">Текст</i>
+            <i style="--l:76%;--w:14%;--c:var(--accent)">Текст</i>
+          </div></div>
+          <div class="row"><span>A1</span><div class="lane wave"></div></div>
+          <div class="playhead"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="stats" role="list">
+      <div class="stat" role="listitem"><b>30+</b><span>роликов в портфолио</span></div>
+      <div class="stat" role="listitem"><b>2 года</b><span>в видеомонтаже</span></div>
+      <div class="stat" role="listitem"><b>24 часа</b><span>на готовый ролик</span></div>
+      <div class="stat" role="listitem"><b>3</b><span>бесплатные правки</span></div>
+    </div>
+
+    <section id="why">
+      <div class="head">
+        <p class="label">Почему я</p>
+        <h2>Выбирайте меня, и вот почему</h2>
+        <p>Я не просто режу кадры. Я собираю ролики так, чтобы их досматривали, и сдаю их в срок. Вот что вы получаете, когда работаете со мной.</p>
+      </div>
+      <div class="dirs">
+        <div class="dir"><h3>Сдаю за 24 часа</h3><p>Пока другие обещают «на днях», ваш ролик уже готов.</p></div>
+        <div class="dir"><h3>Знаю алгоритмы</h3><p>Собираю ролики под логику Reels, Shorts и YouTube. Видео залетают, а тех, кто со мной работает, ждёт успех.</p></div>
+        <div class="dir"><h3>Три правки бесплатно</h3><p>Дорабатываю, пока вам не понравится. Без доплат и споров.</p></div>
+        <div class="dir"><h3>Всё делаю сам</h3><p>От монтажа до звука и субтитров. Без посредников и потери смысла.</p></div>
+        <div class="dir"><h3>Честная цена</h3><p>1 000 ₽ за рилс, а первый тест за 700 ₽. Вы ничем не рискуете.</p></div>
+        <div class="dir"><h3>Отвечаю лично</h3><p>Пишете мне напрямую в Telegram и получаете быстрый ответ.</p></div>
+      </div>
+    </section>
+
+    <section id="directions">
+      <div class="head">
+        <p class="label">Направления</p>
+        <h2>Работаю в разных форматах</h2>
+        <p>Не только рилсы. Беру задачи по видео в разных направлениях и подбираю формат под вашу цель.</p>
+      </div>
+      <div class="dirs">
+        <div class="dir"><h3>Reels и Shorts</h3><p>Вертикальные ролики с хуком, ритмом и живыми субтитрами.</p></div>
+        <div class="dir"><h3>YouTube-формат</h3><p>Длинные видео: структура, динамика, звук и удержание.</p></div>
+        <div class="dir"><h3>Моушн-дизайн</h3><p>Анимированные титры, переходы, графика и вставки.</p></div>
+        <div class="dir"><h3>AI-видео</h3><p>Ролики и сцены с нейросетями, собранные в цельный монтаж.</p></div>
+        <div class="dir"><h3>Звук и цвет</h3><p>Саунд-дизайн, музыка и цветокоррекция под стиль ролика.</p></div>
+        <div class="dir"><h3>И другое</h3><p>Нет вашей задачи в списке? Напишите, скажу, возьмусь ли.</p></div>
+      </div>
+    </section>
+
+    <section id="works">
+      <div class="head">
+        <p class="label">Работы</p>
+        <h2>Примеры роликов</h2>
+        <p>Ролики с большого детского мероприятия, где я был и оператором, и монтажёром. Ниже рилсы для экспертов и фрагменты YouTube-роликов. Нажмите на ролик, чтобы посмотреть со звуком.</p>
+      </div>
+      <div class="clips">
+        <figure class="clip"><video src="v/r1.mp4" poster="v/r1.jpg" controls playsinline preload="none" aria-label="Ролик с детского мероприятия, 0:34"></video><figcaption><span>Оператор + монтаж</span><span class="t">0:34</span></figcaption></figure>
+        <figure class="clip"><video src="v/r2.mp4" poster="v/r2.jpg" controls playsinline preload="none" aria-label="Ролик с детского мероприятия, 0:20"></video><figcaption><span>Оператор + монтаж</span><span class="t">0:20</span></figcaption></figure>
+        <figure class="clip"><video src="v/r3.mp4" poster="v/r3.jpg" controls playsinline preload="none" aria-label="Ролик с детского мероприятия, 0:16"></video><figcaption><span>Оператор + монтаж</span><span class="t">0:16</span></figcaption></figure>
+        <figure class="clip"><video src="v/r4.mp4" poster="v/r4.jpg" controls playsinline preload="none" aria-label="Ролик с детского мероприятия, 0:12"></video><figcaption><span>Оператор + монтаж</span><span class="t">0:12</span></figcaption></figure>
+        <figure class="clip"><video src="v/e1.mp4" poster="v/e1.jpg" controls playsinline preload="none" aria-label="Рилс для эксперта, 0:21"></video><figcaption><span>Рилс для эксперта</span><span class="t">0:21</span></figcaption></figure>
+        <figure class="clip"><video src="v/e2.mp4" poster="v/e2.jpg" controls playsinline preload="none" aria-label="Рилс для эксперта, 0:20"></video><figcaption><span>Рилс для эксперта</span><span class="t">0:20</span></figcaption></figure>
+        </div>
+      <div class="wide-pair">
+        <figure class="clip"><video src="v/w1.mp4" poster="v/w1.jpg" controls playsinline preload="none" aria-label="Фрагмент YouTube-ролика, 0:07"></video><figcaption><span>Фрагмент YouTube-ролика</span><span class="t">0:07</span></figcaption></figure>
+        <figure class="clip"><video src="v/w2.mp4" poster="v/w2.jpg" controls playsinline preload="none" aria-label="Фрагмент YouTube-ролика, 0:20"></video><figcaption><span>Фрагмент YouTube-ролика</span><span class="t">0:20</span></figcaption></figure>
+        <p class="wide-note">Это только кусочки от большого видео.</p>
+        <script>
+          document.querySelectorAll('video').forEach(function (v) {
+            v.setAttribute('controlsList', 'nodownload noremoteplayback');
+            v.disablePictureInPicture = true;
+            v.setAttribute('draggable', 'false');
+            v.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+          });
+        </script>
+      </div>
+      <script>
+        (function () {
+          var vs = document.querySelectorAll('.clip video');
+          vs.forEach(function (v) {
+            v.addEventListener('play', function () {
+              vs.forEach(function (o) { if (o !== v) o.pause(); });
+            });
+          });
+        })();
+      </script>
+    </section>
+
+    <section id="process">
+      <div class="head">
+        <p class="label">Как работаю</p>
+        <h2>От задачи до готового ролика</h2>
+      </div>
+      <ol class="steps">
+        <li><span class="n">01</span><div><h3>Обсуждаем задачу</h3><p>Цель ролика, аудитория и референсы, которые вам нравятся.</p></div></li>
+        <li><span class="n">02</span><div><h3>Вы присылаете исходники</h3><p>Как удобно: ссылкой на диск или файлом в Telegram.</p></div></li>
+        <li class="hl"><span class="n">03</span><div><h3><span>Монтаж за 24 часа</span></h3><p>Готовый ролик приходит в течение суток после получения исходников.</p></div></li>
+        <li><span class="n">04</span><div><h3>Три бесплатные правки</h3><p>Дорабатываем, пока результат вас не устроит. Все три правки уже в цене.</p></div></li>
+      </ol>
+    </section>
+
+    <section id="pricing">
+      <div class="head">
+        <p class="label">Стоимость</p>
+        <h2>1&nbsp;000&nbsp;₽ за рилс</h2>
+        <p>Начните с теста. Если нужно много роликов, берите пакет: цена за рилс будет ниже.</p>
+      </div>
+      <div class="price-list">
+        <div class="price-row test"><div><h3><span>Тестовый рилс</span></h3><p>Один ролик, чтобы вы увидели, как я работаю</p></div><span class="per">700&nbsp;₽</span><span class="tot">разово</span></div>
+        <div class="price-row"><div><h3>1 рилс</h3><p>Разовая задача без пакета</p></div><span class="per">1&nbsp;000&nbsp;₽</span><span class="tot">1&nbsp;000&nbsp;₽</span></div>
+        <div class="price-row"><div><h3>Пакет 5 рилсов</h3><p>Для старта регулярного контента</p></div><span class="per">950&nbsp;₽ <small>за рилс</small></span><span class="tot">4&nbsp;750&nbsp;₽ <em>−250&nbsp;₽</em></span></div>
+        <div class="price-row"><div><h3>Пакет 10 рилсов</h3><p>Контент на месяц</p></div><span class="per">900&nbsp;₽ <small>за рилс</small></span><span class="tot">9&nbsp;000&nbsp;₽ <em>−1&nbsp;000&nbsp;₽</em></span></div>
+        <div class="price-row"><div><h3>Пакет 20 рилсов</h3><p>Для активного ведения аккаунта</p></div><span class="per">850&nbsp;₽ <small>за рилс</small></span><span class="tot">17&nbsp;000&nbsp;₽ <em>−3&nbsp;000&nbsp;₽</em></span></div>
+      </div>
+      <p class="other-price">Остальные форматы: <span>цена договорная</span></p>
+      <p class="incl"><b>Во всех вариантах:</b> ролик за 24 часа и три бесплатные правки. Моушн-дизайн, AI-видео и ролики для YouTube считаю отдельно, под задачу.</p>
+      <div class="price-cta"><a class="btn btn-primary" href="https://t.me/slohaa" target="_blank" rel="noopener">Заказать в Telegram</a></div>
+    </section>
+
+    <section id="faq" class="faq">
+      <div class="head">
+        <p class="label">Вопросы</p>
+        <h2>Частые вопросы</h2>
+      </div>
+      <details>
+        <summary>Сколько ждать готовый ролик?</summary>
+        <p>24 часа с момента, когда я получил все исходники. Если роликов несколько, сроки обсудим заранее.</p>
+      </details>
+      <details>
+        <summary>Сколько правок входит в цену?</summary>
+        <p>Три бесплатные правки. Правка — это изменение в собранном ролике: заменить кадр, подвинуть текст, поменять музыку.</p>
+      </details>
+      <details>
+        <summary>Как работают пакеты?</summary>
+        <p>Чем больше роликов в пакете, тем ниже цена за каждый: от 950 ₽ за рилс в пакете из 5 до 850 ₽ в пакете из 20. Сроки по пакету обсудим заранее.</p>
+      </details>
+      <details>
+        <summary>Что прислать для монтажа?</summary>
+        <p>Видео в исходном качестве, текст или сценарий, если он есть, и пару роликов, которые вам нравятся.</p>
+      </details>
+      <details>
+        <summary>В каком виде я получу ролик?</summary>
+        <p>Файл MP4 в вертикальном формате 9:16 для Reels, Shorts и TikTok. Нужен другой формат — скажите заранее.</p>
+      </details>
+    </section>
+
+    <section>
+      <div class="cta">
+        <p class="label" style="color:inherit;opacity:.7">Связь</p>
+        <h2>Выбирайте меня: ролик будет готов за 24 часа</h2>
+        <p>Напишите, какие ролики нужны и к какому сроку. Я отвечу лично и сразу возьмусь за дело.</p>
+        <p class="handle">Telegram: <a href="https://t.me/slohaa" target="_blank" rel="noopener">@slohaa</a> <button class="copy" type="button" data-copy="@slohaa">Скопировать</button></p>
+        <p class="handle">Instagram: <a href="https://www.instagram.com/slohaa_freelance" target="_blank" rel="noopener">@slohaa_freelance</a> <button class="copy" type="button" data-copy="@slohaa_freelance">Скопировать</button></p>
+        <p class="handle">Почта: <a href="mailto:alekseymontager@gmail.com">alekseymontager@gmail.com</a> <button class="copy" type="button" data-copy="alekseymontager@gmail.com">Скопировать</button></p>
+        <script>
+          (function () {
+            document.querySelectorAll('.copy').forEach(function (b) {
+              b.addEventListener('click', function () {
+                var text = b.getAttribute('data-copy');
+                function done() { b.textContent = 'Скопировано'; setTimeout(function () { b.textContent = 'Скопировать'; }, 1500); }
+                function fallback() {
+                  var ta = document.createElement('textarea');
+                  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+                  document.body.appendChild(ta); ta.select();
+                  try { document.execCommand('copy'); done(); } catch (e) {}
+                  document.body.removeChild(ta);
+                }
+                if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, fallback); } else { fallback(); }
+              });
+            });
+          })();
+        </script>
+        <a class="btn btn-primary" href="https://t.me/slohaa" target="_blank" rel="noopener">Написать в Telegram</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Telegram: <a href="https://t.me/slohaa" target="_blank" rel="noopener">@slohaa</a> · Instagram: <a href="https://www.instagram.com/slohaa_freelance" target="_blank" rel="noopener">@slohaa_freelance</a> · <a href="mailto:alekseymontager@gmail.com">alekseymontager@gmail.com</a></span>
+    <span>© 2026</span>
+  </footer>
+</div>
+
+</body></html>
